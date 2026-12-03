@@ -1,0 +1,23 @@
+[versions]
+kotlin = "2.4.21"
+spring-boot = "4.2.0"
+ktor = "3.6.2"
+micrometer-ktor = "1.17.2"
+junit = "5.14.5"
+slf4j = "2.0.20"
+jackson = "2.21.4"
+
+[libraries]
+spring-bom = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring-boot" }
+ktor-bom = { module = "io.ktor:ktor-bom", version.ref = "ktor" }
+micrometer-core = { module = "io.micrometer:micrometer-core", version.ref = "micrometer-ktor" }
+prometheus = { module = "io.micrometer:micrometer-registry-prometheus", version.ref = "micrometer-ktor" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }
+slf4j-simple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4j" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-spring = { id = "org.jetbrains.kotlin.plugin.spring", version.ref = "kotlin" }

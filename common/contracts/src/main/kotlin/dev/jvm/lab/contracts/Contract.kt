@@ -47,3 +47,14 @@ fun engineVersion(engine: String): String = runtimeVersion(when (engine) {
     "CIO" -> "io.ktor.server.cio.CIOApplicationEngine"
     else -> error("Unsupported engine: $engine")
 })
+
+/** Preserve bare/duplicate parameters and case before framework-specific query normalization. */
+fun parseDelayQuery(rawQuery: String?): Long {
+    val pairs = rawQuery.orEmpty().split('&').filter {
+        java.net.URLDecoder.decode(it.substringBefore('='), java.nio.charset.StandardCharsets.UTF_8) == "delayMs"
+    }
+    if (pairs.isEmpty()) return parseDelay(null)
+    require(pairs.size == 1 && '=' in pairs.single()) { DELAY_ERROR }
+    val value = java.net.URLDecoder.decode(pairs.single().substringAfter('='), java.nio.charset.StandardCharsets.UTF_8)
+    return parseDelay(value)
+}

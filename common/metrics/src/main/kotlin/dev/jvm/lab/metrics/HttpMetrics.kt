@@ -16,12 +16,13 @@ class HttpMetrics(private val registry: MeterRegistry) {
     fun begin(): Long { active.incrementAndGet(); return System.nanoTime() }
 
     fun finish(start: Long, route: String, status: Int, cancelled: Boolean = false) {
+        val elapsed = System.nanoTime() - start
         active.decrementAndGet()
         val outcome = when { cancelled -> "cancelled"; status >= 400 -> "error"; else -> "success" }
         Timer.builder("lab.http.requests")
             .tags("route", route, "outcome", outcome)
             .serviceLevelObjectives(*BUCKETS.map { Duration.ofMillis(it) }.toTypedArray())
-            .register(registry).record(System.nanoTime() - start, TimeUnit.NANOSECONDS)
+            .register(registry).record(elapsed, TimeUnit.NANOSECONDS)
         // Pre-create zero-valued error series for observed routes as well.
         registry.counter("lab.http.errors", "route", route).increment(if (status >= 400 && !cancelled) 1.0 else 0.0)
     }

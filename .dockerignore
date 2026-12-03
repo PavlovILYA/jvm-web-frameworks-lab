@@ -5,3 +5,15 @@
 .idea
 .env
 *.log
+# These files cannot affect a server's installDist; Playground has its own context.
+docs/
+playground/
+.github/
+**/*.md
+LICENSE
+compose.yaml
+infrastructure/grafana/
+infrastructure/prometheus/
+tests/*.py
+tests/integration/src/
+tests/load/

@@ -7,11 +7,13 @@
 
 The user explicitly requests autonomous implementation following this short plan, in the repository root and named feature branch; no additional design approval or worktree is needed.
 
-- [ ] Foundation: version catalog, wrapper, contracts, JUnit 5 contract checks, project instructions.
-- [ ] Servers: three framework cores and nine engine entrypoints/configurations; run real-server tests sequentially. Validate delays, JSON, CORS, runtime identity and metrics.
-- [ ] Infrastructure: reusable Docker builds, twelve-service Compose profiles, common limits, provisioned Prometheus/Grafana, smoke scripts.
-- [ ] Playground: accessible native HTML/CSS/JS, availability, parallel comparison, curl and source links.
-- [ ] Documentation: two READMEs, nine module guides, six educational guides, roadmap and changelog.
-- [ ] Verification: Gradle build, runtime classpaths, Compose configs/build/up, smoke, targets, dashboard and UI; record limitations. Commit, push, open PR; never merge.
+- [x] Foundation: version catalog, wrapper, contracts, JUnit 5 contract checks, project instructions.
+- [x] Servers: three framework cores and nine engine entrypoints/configurations; run real-server tests sequentially. Validate delays, JSON, CORS, runtime identity and metrics.
+- [x] Infrastructure: reusable Docker builds, twelve-service Compose profiles, common limits, provisioned Prometheus/Grafana, smoke scripts.
+- [x] Playground: accessible native HTML/CSS/JS, availability, parallel comparison, curl and source links.
+- [x] Documentation: two READMEs, nine module guides, six educational guides, roadmap and changelog.
+- [x] Verification: Gradle build, runtime classpaths, Compose configs/build/up, smoke, targets, dashboard and UI; record limitations. Record evidence and prepare delivery; never merge.
 
 Review focus: malformed/duplicate delay values; cancellation and metric cleanup; actual HTTP server vs incidental classpath libraries; unselected Compose targets; browser CORS and unavailable servers. Tests cover each where executable; document remaining empirical limits.
+
+Delivery: push the named feature branch and open the user-requested manual-review PR. The PR URL is returned in the final report; no release or merge is part of this plan.

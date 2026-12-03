@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JVM Web Frameworks Lab</title><link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header><span class="mark">JVM / LAB</span><nav><a href="http://localhost:3000/d/jvm-lab" target="_blank" rel="noreferrer">Grafana ↗</a><a href="http://localhost:9090" target="_blank" rel="noreferrer">Prometheus ↗</a><a href="https://github.com/PavlovILYA/jvm-web-frameworks-lab" target="_blank" rel="noreferrer">Source ↗</a></nav></header>
+  <main>
+    <h1>One contract. Nine servers.</h1>
+    <p class="intro">Inspect how Spring MVC, Spring WebFlux and Ktor handle the same HTTP request.</p>
+    <div class="workspace">
+      <aside aria-label="Server selection"><div class="section-title">Servers <button id="refresh" type="button">Check status</button></div><div id="servers"></div><p class="hint">Start servers with a Compose profile. Offline servers stay visible.</p></aside>
+      <section aria-label="Request console">
+        <form id="request-form">
+          <div class="section-title">Request <span class="tag">GET</span></div>
+          <label for="endpoint">Endpoint</label>
+          <select id="endpoint"><option value="/api/info">/api/info — runtime identity</option><option value="/api/rest">/api/rest — greeting</option><option value="/api/rest/delayed">/api/rest/delayed — waiting model</option></select>
+          <div id="delay-control" hidden><label for="delay">Delay, milliseconds</label><input id="delay" type="number" min="0" max="10000" step="1" value="1000" disabled></div>
+          <div class="actions"><button id="send" class="primary" type="submit">Send to selected servers</button><button id="repeat" type="button" disabled>Repeat request</button><button id="copy" type="button">Copy curl</button></div>
+        </form>
+        <p class="notice">Manual exploration, not a benchmark. Browser timings include network and client overhead. Artificial waiting is not database or network I/O.</p>
+        <p id="status" role="status" aria-live="polite">Select servers and send a request.</p>
+        <div id="results" aria-label="Responses"></div>
+      </section>
+    </div>
+  </main>
+  <footer>v0.1.0 · REST foundation · Times are measured with performance.now()</footer>
+</body>
+</html>

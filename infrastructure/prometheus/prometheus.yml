@@ -1,0 +1,85 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+scrape_configs:
+  - job_name: mvc-tomcat
+    honor_labels: true
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ['mvc-tomcat:8080']
+        labels:
+          service: mvc-tomcat
+          framework: 'Spring MVC'
+          engine: 'Tomcat'
+  - job_name: mvc-jetty
+    honor_labels: true
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ['mvc-jetty:8080']
+        labels:
+          service: mvc-jetty
+          framework: 'Spring MVC'
+          engine: 'Jetty'
+  - job_name: webflux-netty
+    honor_labels: true
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ['webflux-netty:8080']
+        labels:
+          service: webflux-netty
+          framework: 'Spring WebFlux'
+          engine: 'Reactor Netty'
+  - job_name: webflux-tomcat
+    honor_labels: true
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ['webflux-tomcat:8080']
+        labels:
+          service: webflux-tomcat
+          framework: 'Spring WebFlux'
+          engine: 'Tomcat'
+  - job_name: webflux-jetty
+    honor_labels: true
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ['webflux-jetty:8080']
+        labels:
+          service: webflux-jetty
+          framework: 'Spring WebFlux'
+          engine: 'Jetty'
+  - job_name: ktor-netty
+    honor_labels: true
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['ktor-netty:8080']
+        labels:
+          service: ktor-netty
+          framework: 'Ktor'
+          engine: 'Netty'
+  - job_name: ktor-cio
+    honor_labels: true
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['ktor-cio:8080']
+        labels:
+          service: ktor-cio
+          framework: 'Ktor'
+          engine: 'CIO'
+  - job_name: ktor-tomcat
+    honor_labels: true
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['ktor-tomcat:8080']
+        labels:
+          service: ktor-tomcat
+          framework: 'Ktor'
+          engine: 'Tomcat'
+  - job_name: ktor-jetty
+    honor_labels: true
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['ktor-jetty:8080']
+        labels:
+          service: ktor-jetty
+          framework: 'Ktor'
+          engine: 'Jetty'

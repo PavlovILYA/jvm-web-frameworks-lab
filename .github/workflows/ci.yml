@@ -1,0 +1,67 @@
+name: Foundation checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: foundation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  gradle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: gradle/actions/wrapper-validation@v6.4.1
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v6.4.1
+      - run: ./gradlew build --no-daemon
+      - run: docker compose config --quiet
+      - run: docker compose --profile all config --quiet
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: gradle-reports
+          path: |
+            **/build/reports/tests/
+            tests/integration/build/*.log
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        service: [mvc-tomcat, mvc-jetty, webflux-netty, webflux-tomcat, webflux-jetty, ktor-netty, ktor-cio, ktor-tomcat, ktor-jetty]
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.x'
+      - run: docker compose --profile '${{ matrix.service }}' build '${{ matrix.service }}'
+      - run: docker compose --profile '${{ matrix.service }}' up -d '${{ matrix.service }}'
+      - run: python3 tests/smoke.py --services '${{ matrix.service }}'
+      - if: always()
+        run: docker compose --profile '${{ matrix.service }}' logs --no-color
+      - if: always()
+        run: docker compose down
+  infrastructure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.x'
+      - run: docker compose --profile ktor-cio up --build -d
+      - run: python3 tests/smoke.py --services ktor-cio
+      - run: python3 tests/infrastructure.py --services ktor-cio
+      - if: always()
+        run: docker compose --profile ktor-cio logs --no-color
+      - if: always()
+        run: docker compose down

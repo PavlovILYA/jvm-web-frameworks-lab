@@ -93,6 +93,7 @@ services:
     ports: ["127.0.0.1:8089:8080"]
 
   playground:
+    init: true
     build: ./playground
     image: jvm-web-frameworks-lab/playground:0.1.0
     ports: ["127.0.0.1:8090:8080"]
@@ -104,6 +105,7 @@ services:
       retries: 3
 
   prometheus:
+    init: true
     image: prom/prometheus:v3.16.0
     command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus", "--storage.tsdb.retention.time=7d"]
     volumes:
@@ -118,6 +120,7 @@ services:
       retries: 3
 
   grafana:
+    init: true
     image: grafana/grafana:13.3.2
     environment:
       GF_SECURITY_ADMIN_USER: ${GRAFANA_USER:-admin}
